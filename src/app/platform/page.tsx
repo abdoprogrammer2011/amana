@@ -186,6 +186,10 @@ export default function PlatformPage() {
 
   async function createNode(event: React.FormEvent) {
     event.preventDefault();
+    if (!parentNodeId) {
+      setError("اختر المحافظة قبل إضافة المدينة.");
+      return;
+    }
     await submit(async () => {
       const result = await responseJson(await fetch("/api/platform/nodes", {
         method: "POST",
@@ -404,23 +408,22 @@ export default function PlatformPage() {
         <form className="card space-y-3" onSubmit={(event) => void createNode(event)}>
           <h2 className="text-lg font-bold">إضافة مدينة داخل محافظة</h2>
           <div>
-            <label className="label" htmlFor="city-governorate">المحافظة</label>
-            <select
-              id="city-governorate"
-              className="field"
+            <label className="label">المحافظة</label>
+            <OrgNodePicker
+              label="اختيار المحافظة"
+              nodes={nodes}
+              options={parentOptions}
               value={parentNodeId}
-              onChange={(event) => setParentNodeId(event.target.value)}
+              onChange={setParentNodeId}
+              placeholder="ابحث واختر المحافظة"
               required
-            >
-              <option value="">اختر المحافظة</option>
-              {parentOptions.map((node) => <option key={node.id} value={node.id}>{node.name}</option>)}
-            </select>
+            />
           </div>
           <div>
             <label className="label" htmlFor="org-node-name">الاسم</label>
             <input id="org-node-name" className="field" value={nodeName} onChange={(event) => setNodeName(event.target.value)} minLength={2} maxLength={160} required />
           </div>
-          <button className="btn btn-primary" disabled={busy || !parentOptions.length}>إضافة المدينة</button>
+          <button className="btn btn-primary" disabled={busy || !parentOptions.length || !parentNodeId}>إضافة المدينة</button>
           {!parentOptions.length && <p className="text-sm text-muted">لا توجد محافظة ضمن نطاقك الإداري.</p>}
         </form>
         <section className="card space-y-3">
