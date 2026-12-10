@@ -1,0 +1,10 @@
+const base = { width: 24, height: 24, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+export const IconShield = () => (<svg {...base}><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" /></svg>);
+export const IconQr = () => (<svg {...base}><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3" /></svg>);
+export const IconCamera = () => (<svg {...base}><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>);
+export const IconCheck = () => (<svg {...base}><path d="M5 12l5 5 9-10" /></svg>);
+export const IconAlert = () => (<svg {...base}><path d="M12 3l10 18H2z" /><path d="M12 10v5M12 18v.01" /></svg>);
+export const IconCloud = ({ off }: { off?: boolean }) => (<svg {...base}><path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4 4 0 0117 18z" />{off && <path d="M3 3l18 18" />}</svg>);
+export const IconLock = () => (<svg {...base}><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 018 0v3" /></svg>);
+export const IconLogout = () => (<svg {...base}><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10" /></svg>);
+export const IconSync = () => (<svg {...base}><path d="M20 8a8 8 0 00-14-2M4 4v4h4M4 16a8 8 0 0014 2M20 20v-4h-4" /></svg>);

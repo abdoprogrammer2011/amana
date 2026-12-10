@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.data/
+.next/
+.next-dev/
+out/
+node_modules/
+*.tsbuildinfo
+*.jks
+*.keystore
+android/.gradle/

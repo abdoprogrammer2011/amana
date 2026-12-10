@@ -1,0 +1,14 @@
+import { randomBytes } from "node:crypto";
+import { generateKeypair } from "../src/lib/crypto/server-keys";
+const kp = generateKeypair();
+const keyId = `k_${randomBytes(6).toString("hex")}`;
+const ring = JSON.stringify([{ id: keyId, seedB64: kp.seedB64 }]);
+const publicKeys = JSON.stringify({ [keyId]: kp.publicKeyB64u });
+console.log("# Add to .env.local (private values stay on the server, never commit them)");
+console.log(`AMANA_PRIVATE_KEY=${kp.seedB64}`);
+console.log(`NEXT_PUBLIC_AMANA_PUBLIC_KEY=${kp.publicKeyB64u}`);
+console.log(`AMANA_SIGNING_KEYS='${ring}'`);
+console.log(`AMANA_ACTIVE_KEY_ID=${keyId}`);
+console.log(`NEXT_PUBLIC_AMANA_PUBLIC_KEYS='${publicKeys}'`);
+console.log(`PII_KEY=${randomBytes(32).toString("base64")}`);
+console.log(`SESSION_SECRET=${randomBytes(32).toString("base64")}`);
