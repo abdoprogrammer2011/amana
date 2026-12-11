@@ -91,6 +91,8 @@ Hosted PostgreSQL partitioning is scripted as an operator recipe in `scripts/par
 
 ## Android application
 
+For EdgeOne hosting, production database setup, GitHub Actions secrets, and Android releases, see [edgeone.md](./edgeone.md).
+
 The Android wrapper loads the deployed Amana web application through Capacitor. Configure `AMANA_APP_URL` with the public HTTPS deployment URL before syncing or building. The app requires network access to use Amana; the bundled fallback only explains that the server is unreachable. Release metadata is cached in the app's Cache API, and a downloaded APK is stored in the app-private Android cache before the system installer opens it.
 
 ```bash
