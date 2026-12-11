@@ -96,6 +96,8 @@ For EdgeOne hosting, production database setup, GitHub Actions secrets, and Andr
 
 The Android wrapper loads the deployed Amana web application through Capacitor. Configure `AMANA_APP_URL` with the public HTTPS deployment URL before syncing or building. The app requires network access to use Amana; the bundled fallback only explains that the server is unreachable. Release metadata is cached in the app's Cache API, and a downloaded APK is stored in the app-private Android cache before the system installer opens it.
 
+Capacitor 9 requires JDK 21 or later; the GitHub Actions workflow builds with JDK 21.
+
 ```bash
 # Windows PowerShell; use your deployed HTTPS URL
 $env:AMANA_APP_URL = "https://your-amana-deployment.example"
