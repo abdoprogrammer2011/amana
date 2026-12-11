@@ -5,6 +5,9 @@ import { hashPassword } from "../src/server/auth";
 import { loadPrivateKey, makePayload } from "../src/lib/crypto/server-keys";
 
 export async function seed(opts: { sheets?: number; password?: string } = {}) {
+  if (process.env.NODE_ENV === "production" || process.env.DATABASE_URL || process.env.MIGRATION_DATABASE_URL) {
+    throw new Error("Demo seed data is restricted to local development; migrations do not create demo records.");
+  }
   const db = await getPrivilegedDb();
   const pw = opts.password ?? process.env.SEED_PASSWORD;
   if (!pw) throw new Error("Set SEED_PASSWORD before seeding demo accounts.");

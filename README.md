@@ -8,7 +8,8 @@ Implementation status: see `STATUS.md`. Arabic RTL UI, English code.
 npm install                 # also copies opencv.js to public/vendor
 npm run keygen              # prints signing-key ring, public-key bundle, PII_KEY, SESSION_SECRET
 # put them in .env.local (see .env.example). Never commit .env.local.
-npm run migrate && npm run seed     # 1 exam, 3 committees, 9 users, 30 signed sheets
+npm run migrate             # schema only; does not add demo/test records
+npm run seed                # optional local PGlite demo data; refuses production/external databases
 npm run load-test           # isolated in-memory benchmark: 200 committees / 10,000 sheets
 npm run samples             # optional: simulated sample photos signed with YOUR key
 npm run dev                 # http://localhost:3000   (camera needs https or localhost)
