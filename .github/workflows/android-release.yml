@@ -40,8 +40,8 @@ jobs:
         with:
           packages: "platform-tools"
 
-      - name: Install Android 17 preview SDK
-        run: sdkmanager "platforms;android-37" "build-tools;37.0.0" --channel=3
+      - name: Install Android API 37 SDK
+        run: sdkmanager "platforms;android-37.0" "build-tools;37.0.0" --channel=3
 
       - name: Install dependencies
         run: npm ci

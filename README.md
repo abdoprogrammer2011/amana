@@ -96,7 +96,7 @@ For EdgeOne hosting, production database setup, GitHub Actions secrets, and Andr
 
 The Android wrapper loads the deployed Amana web application through Capacitor. Configure `AMANA_APP_URL` with the public HTTPS deployment URL before syncing or building. The app requires network access to use Amana; the bundled fallback only explains that the server is unreachable. Release metadata is cached in the app's Cache API, and a downloaded APK is stored in the app-private Android cache before the system installer opens it.
 
-Capacitor 9 requires JDK 21 or later. The build compiles against the [Android 17 API 37 preview SDK](https://developer.android.com/about/versions/17/setup-sdk) for the current AndroidX dependencies, while keeping target SDK at 36.
+Capacitor 9 requires JDK 21 or later. The build compiles against the [Android API 37 SDK](https://developer.android.com/about/versions/17/setup-sdk) for the current AndroidX dependencies, while keeping target SDK at 36.
 
 ```bash
 # Windows PowerShell; use your deployed HTTPS URL
