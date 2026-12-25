@@ -7,7 +7,7 @@ import { requireCommitteeScope, requireExamScope } from "@/server/scopes";
 import { loadSigningKeyRing, makeVersionedPayload } from "@/lib/crypto/server-keys";
 import { buildSheetsPdf } from "@/server/sheets-pdf";
 import { allocateNationalSerial } from "@/server/serials";
-import { buildLayoutManifest, type ChoiceStyle, type SheetLayout } from "@/config/sheet";
+import { buildLayoutManifest, SHEET, type ChoiceStyle, type SheetLayout } from "@/config/sheet";
 
 const Body = z.object({
   examId: z.string().default("exam-demo"),
@@ -87,9 +87,11 @@ export const POST = route(async (req: NextRequest) => {
          FROM sheet_layouts
         WHERE exam_id=$1 AND subject=$2 AND exam_round=$3 AND exam_year=$4 AND question_count=$5
           AND choice_style=$6 AND choice_count=$7 AND true_false=$8 AND answer_columns=$9
-          AND essay_count=$10 AND essay_lines=$11 AND demo_watermark=$12`,
+          AND essay_count=$10 AND essay_lines=$11 AND demo_watermark=$12
+          AND manifest->'qr'->>'size'=$13 AND manifest->'qr'->>'x'=$14 AND manifest->'qr'->>'y'=$15`,
       [exam.id, b.data.subject, b.data.examRound, b.data.examYear, b.data.questionCount, b.data.choiceStyle,
-        b.data.choiceCount, b.data.trueFalse, b.data.columns, b.data.essayCount, b.data.essayLines, b.data.demoWatermark],
+        b.data.choiceCount, b.data.trueFalse, b.data.columns, b.data.essayCount, b.data.essayLines, b.data.demoWatermark,
+        String(SHEET.qr.size), String(SHEET.qr.x), String(SHEET.qr.y)],
     );
     if (!rows.length) {
       const id = randomUUID();

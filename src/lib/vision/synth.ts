@@ -52,11 +52,11 @@ export function renderSheetRaster(payload: string, fill: SheetFill, ppm = 10, la
   const m = SHEET.marks;
   for (const [x, y] of [[m.margin, m.margin], [SHEET.page.w - m.margin - m.size, m.margin], [m.margin, SHEET.page.h - m.margin - m.size], [SHEET.page.w - m.margin - m.size, SHEET.page.h - m.margin - m.size]])
     rect(x, y, x + m.size, y + m.size, 0);
-  // QR (2 module quiet border, as in the PDF)
+  // QR (4 module quiet border, as in the PDF)
   const qr = QRCode.create(payload, { errorCorrectionLevel: "M" });
-  const n = qr.modules.size, cell = manifest.qr.size / (n + 4);
+  const n = qr.modules.size, cell = manifest.qr.size / (n + 8);
   for (let r = 0; r < n; r++) for (let c = 0; c < n; c++)
-    if (qr.modules.get(r, c)) rect(manifest.qr.x + (c + 2) * cell, manifest.qr.y + (r + 2) * cell, manifest.qr.x + (c + 3) * cell, manifest.qr.y + (r + 3) * cell, 0);
+    if (qr.modules.get(r, c)) rect(manifest.qr.x + (c + 4) * cell, manifest.qr.y + (r + 4) * cell, manifest.qr.x + (c + 5) * cell, manifest.qr.y + (r + 5) * cell, 0);
   const ink = fill.ink ?? 30, rf = fill.fillRadiusFactor ?? 0.95;
   const partial = new Set(fill.partial ?? []);
   // answer bubbles

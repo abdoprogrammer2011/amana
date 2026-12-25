@@ -38,7 +38,7 @@ export const SHEET = {
     /** Distance from originY down to digit 0 bubble centre (python: gy - 9mm). */
     firstDigitDy: 9,
   },
-  qr: { size: 34, x: 160, y: 32 },
+  qr: { size: 44, x: 150, y: 32 },
   /** Bubble outline stroke in the printed PDF, points. */
   bubbleStrokePt: 0.7,
 } as const;

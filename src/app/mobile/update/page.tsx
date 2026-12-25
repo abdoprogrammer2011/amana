@@ -39,6 +39,10 @@ export default function MobileUpdatePage() {
   const updateAvailable = release?.tag_name
     ? currentVersion !== "إصدار الويب" && isNewerVersion(release.tag_name, currentVersion)
     : false;
+  const appIsUpToDate = Boolean(
+    release && Capacitor.isNativePlatform() && currentVersion !== "إصدار الويب" && !updateAvailable,
+  );
+  const canOfferDownload = Boolean(apk && (!Capacitor.isNativePlatform() || updateAvailable));
 
   async function installUpdate() {
     if (!apk) return;
@@ -63,7 +67,15 @@ export default function MobileUpdatePage() {
       <section className="w-full rounded-[28px] border border-slate-200/80 bg-white p-6 shadow-xl">
         <p className="text-sm text-[#5B6475]">تحديث تطبيق أمانة</p>
         <h1 className="mt-2 text-3xl font-bold text-[#142033]">
-          {loading ? "جارٍ التحقق" : updateAvailable ? "يتوفر إصدار جديد" : "التطبيق محدّث"}
+          {loading
+            ? "جارٍ التحقق"
+            : updateAvailable
+              ? "يتوفر إصدار جديد"
+              : appIsUpToDate
+                ? "التطبيق محدّث"
+                : Capacitor.isNativePlatform()
+                  ? "تعذر التحقق من إصدار التطبيق"
+                  : "التحديثات متاحة داخل تطبيق أمانة"}
         </h1>
         <div className="mt-5 rounded-2xl bg-[#F4F7FC] p-4">
           <p className="text-sm text-[#5B6475]">الإصدار المثبت</p>
@@ -78,15 +90,15 @@ export default function MobileUpdatePage() {
         {error && <p role="alert" className="mt-4 text-sm text-red-700">{error}</p>}
         {release?.body && <p className="mt-4 max-h-32 overflow-auto text-sm leading-6 text-[#344054]">{release.body}</p>}
         <div className="mt-6 flex gap-3">
-          {apk && Capacitor.isNativePlatform() ? (
+          {canOfferDownload && apk && Capacitor.isNativePlatform() ? (
             <button type="button" className="btn btn-primary flex-1" onClick={() => void installUpdate()} disabled={downloading}>
               {downloading ? "جارٍ تنزيل التحديث…" : "تنزيل التحديث وتثبيته"}
             </button>
-          ) : apk ? (
+          ) : canOfferDownload && apk ? (
             <a className="btn btn-primary flex-1 text-center" href={apk.browser_download_url} target="_blank" rel="noreferrer">
               تنزيل التحديث
             </a>
-          ) : release ? (
+          ) : canOfferDownload && release ? (
             <a className="btn btn-primary flex-1 text-center" href={release.html_url} target="_system" rel="noreferrer">
               فتح صفحة الإصدار
             </a>

@@ -58,7 +58,7 @@ Set `DATABASE_URL` to `amana_app` and `MIGRATION_DATABASE_URL` to `amana_owner`.
 | MISMATCH_K | confident differences tolerated before "mismatch" (default 2; per-exam override in `exams.mismatch_k`) |
 
 ## Calibration against a real printed sheet
-The shared geometry builder is in `src/config/sheet.ts`: it generates a JSON manifest for 1–100 questions, 2–4 columns, and 2–6 choice bubbles. New layouts persist that manifest in `sheet_layouts.manifest`; `sheets.layout_id` points to the immutable layout/manifest identifier. The PDF generator, live preview, synthetic renderer, and vision reader use the same manifest coordinates. Reader thresholds are in `src/config/app.ts`.
+The shared geometry builder is in `src/config/sheet.ts`: it generates a JSON manifest for 1–100 questions, 2–4 columns, and 2–6 choice bubbles. New layouts persist that manifest in `sheet_layouts.manifest`; `sheets.layout_id` points to the immutable layout/manifest identifier. The PDF generator, live preview, synthetic renderer, and vision reader use the same manifest coordinates. Newly created layouts use a 44 mm QR with a four-module quiet zone; saved layouts keep their original QR geometry for correct reprints. Reader thresholds are in `src/config/app.ts`.
 Open `/calibration`, upload a photo of a real printed sheet: green circles = bubbles read as marked, yellow = ambiguous. If circles are off the printed bubbles, adjust the numbers.
 
 ## Generating sheets and grading
@@ -129,7 +129,7 @@ $env:ANDROID_KEYSTORE_BASE64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes
 
 Copy the printed base64 value into the `ANDROID_KEYSTORE_BASE64` GitHub Secret and add the three password/alias values as separate secrets. Do not commit the keystore or base64 value. Keep the same keystore and secrets for every production release.
 
-The in-app update screen is at `/mobile/update`. The app checks for a newer GitHub Release at startup and shows an update notice; the screen downloads the APK to the Android app cache and invokes Android's installer. The first install/update may require the user to allow installs from Amana in Android settings. Installation is never silent. The metadata endpoint caches GitHub's latest-release response for five minutes; the APK itself is not cached by the service worker.
+At startup, the app checks for a newer GitHub Release. Any newer release is mandatory: the app blocks access and automatically downloads its APK to the Android app cache before opening Android's installer. The user must approve installation in Android; it cannot be silent. If Android asks for permission to install apps from Amana, grant it and retry from the blocking update screen. `/mobile/update` remains available for checking the installed/latest versions. If the release check is unavailable, the app stays usable and retries on the next launch. The metadata endpoint caches GitHub's latest-release response for five minutes; the APK itself is not cached by the service worker.
 
 ## Demo in three minutes
 Prerequisite: `npm install && npm run keygen` (put the generated keys and a unique `SEED_PASSWORD` in `.env.local`), then `npm run migrate && npm run seed && npm run samples && npm run build && npm start`.

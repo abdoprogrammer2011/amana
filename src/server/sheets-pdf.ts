@@ -48,7 +48,7 @@ function draw(page: PDFPage, font: PDFFont, text: string, xMm: number, yMm: numb
 function drawQr(page: PDFPage, data: string, x: number, y: number, size: number) {
   const qr = QRCode.create(data, { errorCorrectionLevel: "M" });
   const n = qr.modules.size;
-  const border = 2;
+  const border = 4;
   const cell = size / (n + border * 2);
   for (let r = 0; r < n; r++) {
     let c = 0;
