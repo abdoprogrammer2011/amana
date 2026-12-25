@@ -178,6 +178,21 @@ export function layoutManifest(layout: SheetLayout): LayoutManifest {
   return layout.manifest ?? buildLayoutManifest(layout, layout.id);
 }
 
+export function answerColumnSeparatorX(manifest: LayoutManifest, column: number): number | null {
+  if (column < 1 || column >= manifest.answerColumns) return null;
+
+  const answersInColumn = (index: number) => manifest.answers.filter(
+    (answer) => Math.floor(answer.question / manifest.rowsPerColumn) === index,
+  );
+  const currentColumn = answersInColumn(column - 1);
+  const nextColumn = answersInColumn(column);
+  if (!currentColumn.length || !nextColumn.length) return null;
+
+  const currentColumnEdge = Math.min(...currentColumn.map((answer) => answer.x - answer.radius));
+  const nextColumnEdge = Math.max(...nextColumn.map((answer) => answer.x + answer.radius));
+  return (currentColumnEdge + nextColumnEdge) / 2;
+}
+
 export type Pt = { x: number; y: number };
 
 /** Corner mark centres in mm, order TL, TR, BR, BL. */

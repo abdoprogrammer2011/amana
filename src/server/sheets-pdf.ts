@@ -8,7 +8,7 @@ import fontkit from "@pdf-lib/fontkit";
 import QRCode from "qrcode";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { SHEET, LEGACY_LAYOUT, layoutManifest, type SheetLayout } from "@/config/sheet";
+import { answerColumnSeparatorX, SHEET, LEGACY_LAYOUT, layoutManifest, type SheetLayout } from "@/config/sheet";
 
 const MM = 72 / 25.4;
 const mm = (v: number) => v * MM;
@@ -126,9 +126,9 @@ function drawSheet(page: PDFPage, f: Fonts, serial: string, payload: string, lay
   if (manifest.answerColumns > 1) {
     for (let col = 1; col < manifest.answerColumns; col++) {
       const left = manifest.questions.filter((q) => Math.floor(q.question / manifest.rowsPerColumn) === col - 1);
-      const right = manifest.questions.filter((q) => Math.floor(q.question / manifest.rowsPerColumn) === col);
-      if (!left.length || !right.length) continue;
-      const sepX = (left[0].x + right[0].x) / 2;
+      if (!left.length) continue;
+      const sepX = answerColumnSeparatorX(manifest, col);
+      if (sepX === null) continue;
       page.drawLine({
         start: { x: mm(sepX), y: (S.page.h - left[0].y + 8) * MM },
         end: { x: mm(sepX), y: (S.page.h - left[left.length - 1].y - 4) * MM },
